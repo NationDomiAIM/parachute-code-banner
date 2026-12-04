@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdansk Parachute Code Banner | Amplified</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "CodeFallback"; src: url("barlow-sc-extrabold.woff2") format("woff2"); font-weight: 800; }
+  :root {
+    --void:#04070A; --deep:#080D13; --panel:#0C131B; --panel2:#111C26;
+    --line:#17232F; --line2:#243748;
+    --volt:#A5EB01; --cyan:#09CCEA; --blue:#35A7F9; --ice:#D5DDE4;
+    --text:#E7EEF4; --mute:#7288A0; --dim:#495D70; --red:#FF4757;
+    --disp:'Oswald', sans-serif; --body:'Archivo', sans-serif; --mono:'JetBrains Mono', monospace;
+    --radius:14px; --radius-sm:9px; --radius-xs:6px;
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  * { box-sizing: border-box; }
+  html { background: var(--void); }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text); font-family: var(--body); font-size: 15px; line-height: 1.5;
+    background:
+      radial-gradient(900px 420px at 88% -8%, rgba(9,204,234,.13), transparent 70%),
+      radial-gradient(700px 380px at 102% 30%, rgba(165,235,1,.07), transparent 70%),
+      linear-gradient(160deg, #070E15 0%, #061214 100%);
+    background-attachment: fixed;
+  }
+  main { max-width: 1200px; margin: 0 auto; padding: 28px 28px 64px; }
+  .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .16em; font-variant-numeric: tabular-nums; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .top img { height: 26px; width: auto; display: block; }
+  .top .mono { font-size: 11px; color: var(--mute); }
+
+  .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 34px 0 22px; }
+  .eyebrow { font-size: 11px; color: var(--cyan); margin-bottom: 10px; }
+  h1 { font-family: var(--disp); font-weight: 600; text-transform: uppercase; font-size: clamp(32px, 4.4vw, 50px); line-height: .98; margin: 0; letter-spacing: .005em; }
+  h1 em { font-style: normal; color: var(--volt); }
+  .hero p { margin: 0; color: var(--ice); max-width: 360px; font-size: 15px; }
+
+  .stage { position: relative; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; overflow: hidden;
+    background-color: #0A1118;
+    background-image: linear-gradient(45deg, #0E1720 25%, transparent 25%, transparent 75%, #0E1720 75%), linear-gradient(45deg, #0E1720 25%, transparent 25%, transparent 75%, #0E1720 75%);
+    background-size: 20px 20px; background-position: 0 0, 10px 10px; }
+  .stage.light { background-color: #E7EEF4; background-image: none; }
+  .stage .tag { position: absolute; top: 12px; left: 16px; font-size: 10px; color: var(--dim); }
+  .stage.light .tag { color: #7288A0; }
+  canvas { display: block; width: 100%; height: auto; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: rgba(12,19,27,.72); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; backdrop-filter: blur(6px); }
+  .card.wide { grid-column: 1 / -1; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .card h2 { font-family: var(--disp); font-weight: 500; text-transform: uppercase; font-size: 20px; letter-spacing: .02em; margin: 0; }
+  .num { font-size: 11px; color: var(--dim); }
+
+  label.field { display: block; font-size: 10.5px; color: var(--mute); margin-bottom: 8px; }
+  input[type=text], input[type=password], textarea {
+    width: 100%; background: var(--void); color: var(--text); border: 1px solid var(--line2); border-radius: var(--radius-sm);
+    font-family: var(--mono); font-weight: 700; font-size: 22px; letter-spacing: .08em; padding: 13px 15px; outline: none; text-transform: uppercase;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  textarea { font-size: 15px; font-weight: 400; min-height: 138px; resize: vertical; line-height: 1.7; }
+  input[type=text]:focus, input[type=password]:focus, textarea:focus { border-color: var(--volt); box-shadow: 0 0 0 3px rgba(165,235,1,.12); }
+  ::placeholder { color: var(--dim); }
+
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+  .btn { appearance: none; display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px; border-radius: var(--radius-sm);
+    font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer;
+    border: 1px solid var(--line2); background: var(--panel2); color: var(--text); transition: border-color .15s, filter .15s; }
+  .btn:hover { border-color: var(--mute); }
+  .btn.primary { background: var(--volt); border-color: var(--volt); color: #070E15; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn svg { width: 15px; height: 15px; }
+  .btn input { display: none; }
+  .chip { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line2); color: var(--mute); }
+  .chip.ok { color: var(--volt); border-color: rgba(165,235,1,.45); background: rgba(165,235,1,.07); }
+  .note { color: var(--mute); font-size: 13.5px; margin: 14px 0 0; }
+  .note b { color: var(--ice); font-weight: 600; }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--mute); cursor: pointer; margin-left: 4px; }
+  .toggle input { accent-color: var(--volt); }
+  .status { min-height: 20px; font-size: 11px; color: var(--cyan); margin-top: 10px; }
+  .status.err { color: var(--red); }
+  body.locked main { display: none; }
+  .gate { display: none; min-height: 100vh; align-items: center; justify-content: center; padding: 24px; }
+  body.locked .gate { display: flex; }
+  .gate form { width: 100%; max-width: 380px; background: rgba(12,19,27,.8); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 28px; backdrop-filter: blur(6px); }
+  .gate img { height: 24px; display: block; margin-bottom: 26px; }
+  .gate h2 { font-family: var(--disp); font-weight: 600; text-transform: uppercase; font-size: 28px; line-height: 1; margin: 0 0 6px; }
+  .gate h2 em { font-style: normal; color: var(--volt); }
+  .gate .eyebrow { margin-bottom: 22px; color: var(--mute); }
+  .gate input { font-size: 15px; font-weight: 400; letter-spacing: .04em; text-transform: none; margin-bottom: 14px; }
+  .gate .btn { width: 100%; justify-content: center; margin-top: 4px; }
+  .gate .status { margin-top: 12px; }
+  footer { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 10.5px; color: var(--dim); }
+</style>
+</head>
+<body class="locked">
+<div class="gate">
+  <form id="gate" autocomplete="on">
+    <img src="amplified-logo.png" alt="Amplified">
+    <h2>Code Banner <em>Tool</em></h2>
+    <div class="eyebrow mono">Staff only / Sign in</div>
+    <label class="field mono" for="user">User</label>
+    <input type="text" id="user" name="username" autocomplete="username" spellcheck="false" required>
+    <label class="field mono" for="pass">Password</label>
+    <input type="password" id="pass" name="password" autocomplete="current-password" required>
+    <button class="btn primary" type="submit" id="gobtn">Unlock</button>
+    <div class="status mono" id="gatemsg"></div>
+  </form>
+</div>
+<main>
+  <div class="top">
+    <img src="amplified-logo.png" alt="Amplified">
+    <span class="mono">Creative Tools / Code Banners</span>
+  </div>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow mono">Call of Duty Mobile / Code drop</div>
+      <h1>Verdansk Parachute<br><em>Code Banner</em></h1>
+    </div>
+    <p>Type a redeem code and export the banner as a transparent 1098 × 450 PNG. Paste a list to export them all at once.</p>
+  </section>
+
+  <div class="stage" id="stage">
+    <span class="tag mono">Live preview / 1098 × 450 / transparent</span>
+    <canvas id="canvas" width="1098" height="450"></canvas>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <div class="card-head"><h2>Single banner</h2><span class="num mono">01</span></div>
+      <label class="field mono" for="code">Redeem code</label>
+      <input type="text" id="code" value="XXXX-XXXX-XXXX" spellcheck="false" autocomplete="off">
+      <div class="row">
+        <button class="btn primary" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PNG</button>
+        <label class="toggle mono"><input type="checkbox" id="lightbg"> Light preview</label>
+      </div>
+      <div class="status mono" id="status1"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Batch export</h2><span class="num mono">02</span></div>
+      <label class="field mono" for="batch">One code per line</label>
+      <textarea id="batch" spellcheck="false" placeholder="8K3F-Q7WZ-2MRA&#10;P4LD-9XNE-6TVB"></textarea>
+      <div class="row">
+        <button class="btn" id="zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v13H4zM9 3h6v4H9zM10 12h4"/></svg><span>Download all as ZIP</span></button>
+        <span class="chip" id="count">0 codes</span>
+      </div>
+      <div class="status mono" id="status2"></div>
+    </section>
+
+    <section class="card wide">
+      <div class="card-head"><h2>Font</h2><span class="num mono">03</span></div>
+      <div class="row" style="margin-top:0">
+        <label class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 10 4h1l6 16M6.5 14h8"/></svg>Load Hitmarker Text Bold<input type="file" id="fontfile" accept=".otf,.ttf,.woff,.woff2"></label>
+        <button class="btn" id="resetfont">Use built-in font</button>
+        <span class="chip" id="fontstate">Built-in: Barlow Semi Condensed</span>
+      </div>
+      <p class="note">The PSD sets the code in <b>HitmarkerText-Bold</b>, a licensed font that can't be hosted publicly. The built-in font is a close free match, squeezed to Hitmarker's width. Load your own .otf or .ttf for an exact match. It stays in this browser and is remembered next time.</p>
+    </section>
+  </div>
+
+  <footer class="mono"><span>Amplified / Creative and Technology</span><span>Same shadow and glow as the PSD</span></footer>
+</main>
+
+<script>
+(() => {
+  const W = 1098, H = 450;
+  // Values from the PSD text layer: center x 664, baseline 252, cap height ~37px, usable width ~470px
+  const CX = 662, BASELINE = 252, CAP = 37, MAXW = 460;
+
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const codeEl = document.getElementById('code');
+  const batchEl = document.getElementById('batch');
+  const countEl = document.getElementById('count');
+  const fontState = document.getElementById('fontstate');
+
+  let family = 'CodeFallback';
+  const base = new Image();
+
+  const clean = s => s.toUpperCase().replace(/\s+/g, ' ').trim();
+
+  // In the PSD, "XXXX-XXXX-XXXX" is 364px wide at a 37px cap height
+  const REF_TEXT = 'XXXX-XXXX-XXXX', REF_W = 364;
+  function metricsFor(c, text) {
+    // size so the cap height matches the PSD, horizontal squash so widths match Hitmarker,
+    // then shrink everything if the code is too wide for the panel
+    c.font = `800 100px "${family}"`;
+    const capPer100 = c.measureText('X').actualBoundingBoxAscent || 70;
+    let size = 100 * CAP / capPer100;
+    c.font = `800 ${size}px "${family}"`;
+    const sx = family === 'CodeFallback' ? Math.min(1, REF_W / c.measureText(REF_TEXT).width) : 1;
+    const w = c.measureText(text).width * sx;
+    if (w > MAXW) size *= MAXW / w;
+    return { size, sx };
+  }
+
+  function render(c, text) {
+    c.clearRect(0, 0, W, H);
+    if (base.complete && base.naturalWidth) c.drawImage(base, 0, 0, W, H);
+    if (!text) return;
+    const { size, sx } = metricsFor(c, text);
+    c.save();
+    c.translate(CX, 0); c.scale(sx, 1); c.translate(-CX, 0);
+    c.font = `800 ${size}px "${family}"`;
+    c.textAlign = 'center';
+    c.textBaseline = 'alphabetic';
+    const OFF = 3000; // draw text off-canvas so only its shadow lands on the banner
+
+    // Outer glow: yellow, linear dodge, 27%, size 46
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    c.shadowColor = 'rgba(255,233,59,0.27)';
+    c.shadowBlur = 46; c.shadowOffsetX = OFF; c.shadowOffsetY = 0;
+    c.fillStyle = '#000';
+    c.fillText(text, CX - OFF / sx, BASELINE);
+    c.restore();
+
+    // Drop shadow: black, 100%, distance 0, size 13, choke 23%
+    c.save();
+    c.shadowColor = 'rgba(0,0,0,1)';
+    c.shadowBlur = 11; c.shadowOffsetX = OFF; c.shadowOffsetY = 0;
+    c.fillStyle = '#000';
+    c.fillText(text, CX - OFF / sx, BASELINE);
+    c.fillText(text, CX - OFF / sx, BASELINE);
+    c.restore();
+
+    // Face
+    c.fillStyle = '#ffffff';
+    c.fillText(text, CX, BASELINE);
+    c.restore();
+  }
+
+  const draw = () => render(ctx, clean(codeEl.value));
+
+  function slug(text) { return text.replace(/[^A-Z0-9-]+/g, '_').replace(/^_+|_+$/g, '') || 'code'; }
+
+  function canvasBlob(text) {
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    render(c.getContext('2d'), text);
+    return new Promise(res => c.toBlob(res, 'image/png'));
+  }
+
+  // Inside a Claude artifact, downloads go through its downloads capability; anywhere else, a plain link.
+  let dlApi = null;
+  if (window.claude && typeof window.claude.use === 'function') {
+    window.claude.use('downloads').then(d => { dlApi = d; }).catch(() => {});
+  }
+  function setStatus(id, msg, err) { const el = document.getElementById(id); el.textContent = msg || ''; el.classList.toggle('err', !!err); }
+  async function save(blob, name, statusId) {
+    if (dlApi) {
+      try { await dlApi.save({ filename: name, data: blob }); setStatus(statusId, 'Saved ' + name); }
+      catch (e) { setStatus(statusId, 'Download was cancelled or blocked', true); }
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    setStatus(statusId, 'Downloaded ' + name);
+  }
+
+  // Minimal ZIP writer (store only, PNGs are already compressed)
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function makeZip(files) {
+    const enc = new TextEncoder(), parts = [], central = []; let offset = 0;
+    for (const f of files) {
+      const name = enc.encode(f.name), crc = crc32(f.data), n = f.data.length;
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(8, 0, true);
+      lh.setUint32(14, crc, true); lh.setUint32(18, n, true); lh.setUint32(22, n, true); lh.setUint16(26, name.length, true);
+      parts.push(new Uint8Array(lh.buffer), name, f.data);
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+      ch.setUint32(16, crc, true); ch.setUint32(20, n, true); ch.setUint32(24, n, true);
+      ch.setUint16(28, name.length, true); ch.setUint32(42, offset, true);
+      central.push(new Uint8Array(ch.buffer), name);
+      offset += 30 + name.length + n;
+    }
+    const csize = central.reduce((s, p) => s + p.length, 0);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+    end.setUint32(12, csize, true); end.setUint32(16, offset, true);
+    return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: 'application/zip' });
+  }
+
+  const batchCodes = () => batchEl.value.split(/\r?\n/).map(clean).filter(Boolean);
+  function updateCount() { const n = batchCodes().length; countEl.textContent = `${n} code${n === 1 ? '' : 's'}`; }
+
+  document.getElementById('dl').onclick = async () => {
+    const t = clean(codeEl.value); await save(await canvasBlob(t), `verdansk-parachute-${slug(t)}.png`, 'status1');
+  };
+
+  document.getElementById('zip').onclick = async (e) => {
+    const codes = batchCodes(); if (!codes.length) return;
+    const btn = e.currentTarget, lbl = btn.querySelector('span'); btn.disabled = true;
+    const files = [], used = {};
+    for (let i = 0; i < codes.length; i++) {
+      lbl.textContent = `Rendering ${i + 1} / ${codes.length}`;
+      const blob = await canvasBlob(codes[i]);
+      let name = `verdansk-parachute-${slug(codes[i])}`;
+      used[name] = (used[name] || 0) + 1; if (used[name] > 1) name += `-${used[name]}`;
+      files.push({ name: name + '.png', data: new Uint8Array(await blob.arrayBuffer()) });
+    }
+    lbl.textContent = 'Download all as ZIP'; btn.disabled = false;
+    await save(makeZip(files), `verdansk-parachute-codes-${codes.length}.zip`, 'status2');
+  };
+
+  // Font handling
+  async function useFontData(buf, label) {
+    const face = new FontFace('UserCodeFont', buf, { weight: '800' });
+    await face.load(); document.fonts.add(face);
+    family = 'UserCodeFont';
+    fontState.textContent = `Loaded: ${label}`; fontState.classList.add('ok');
+    draw();
+  }
+  const toB64 = buf => { let s = '', b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+  const fromB64 = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0)).buffer;
+
+  document.getElementById('fontfile').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const buf = await f.arrayBuffer();
+    try { await useFontData(buf, f.name); } catch { fontState.textContent = 'Not a readable font file'; return; }
+    try { localStorage.setItem('codeFont', JSON.stringify({ name: f.name, data: toB64(buf) })); } catch {}
+  };
+  document.getElementById('resetfont').onclick = () => {
+    family = 'CodeFallback';
+    fontState.textContent = 'Built-in: Barlow Semi Condensed'; fontState.classList.remove('ok');
+    try { localStorage.removeItem('codeFont'); } catch {}
+    draw();
+  };
+
+  document.getElementById('lightbg').onchange = e => document.getElementById('stage').classList.toggle('light', e.target.checked);
+  codeEl.addEventListener('input', draw);
+  batchEl.addEventListener('input', updateCount);
+
+  (async () => {
+    try { await document.fonts.load('800 50px "CodeFallback"'); } catch {}
+    try {
+      const saved = JSON.parse(localStorage.getItem('codeFont') || 'null');
+      if (saved) await useFontData(fromB64(saved.data), saved.name);
+    } catch {}
+    base.onload = draw;
+    updateCount();
+  })();
+
+  // Sign in: the banner is AES-GCM encrypted with a key derived from "user:password",
+  // so the tool only works with the right credentials.
+  const gateMsg = document.getElementById('gatemsg');
+  async function deriveKey(secret, salt) {
+    const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' }, raw, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+  }
+  let encBytes = null;
+  async function encrypted() {
+    if (!encBytes) encBytes = new Uint8Array(await (await fetch('banner.enc', { cache: 'no-cache' })).arrayBuffer());
+    return encBytes;
+  }
+  async function unlockWith(key) {
+    const b = await encrypted();
+    const png = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, key, b.slice(28));
+    base.src = URL.createObjectURL(new Blob([png], { type: 'image/png' }));
+    document.body.classList.remove('locked');
+    return key;
+  }
+  document.getElementById('gate').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('gobtn'); btn.disabled = true; gateMsg.textContent = 'Checking'; gateMsg.classList.remove('err');
+    try {
+      const b = await encrypted();
+      const key = await deriveKey(document.getElementById('user').value.trim() + ':' + document.getElementById('pass').value, b.slice(0, 16));
+      await unlockWith(key);
+      try { sessionStorage.setItem('cbKey', JSON.stringify(Array.from(new Uint8Array(await crypto.subtle.exportKey('raw', key))))); } catch {}
+      gateMsg.textContent = '';
+    } catch (err) {
+      gateMsg.textContent = 'Wrong user or password'; gateMsg.classList.add('err');
+    }
+    btn.disabled = false;
+  });
+  (async () => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('cbKey') || 'null');
+      if (saved) await unlockWith(await crypto.subtle.importKey('raw', new Uint8Array(saved), 'AES-GCM', true, ['decrypt']));
+    } catch { try { sessionStorage.removeItem('cbKey'); } catch {} }
+  })();
+})();
+</script>
+</body>
+</html>
